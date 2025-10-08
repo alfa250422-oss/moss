@@ -10,7 +10,7 @@ from utils.audio_utils import AudioRecorder
 class AudioManager:
     """统一音频管理器 - 管理单一音频流，分发给多个消费者"""
     
-    def __init__(self, sample_rate: int = 16000, chunk_size: float = 0.1):
+    def __init__(self, sample_rate: int | None = None, chunk_size: float = 0.1):
         self.sample_rate = sample_rate
         self.chunk_size = chunk_size  # 每次读取的时间长度（秒）
         self.samples_per_read = int(chunk_size * sample_rate)
